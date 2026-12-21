@@ -1,0 +1,189 @@
+{
+  "options": {
+    "roi": "roi_dataset",
+    "out": "experiments\\E2",
+    "zip": "path/to/data\\REFUGE.zip",
+    "labels": null,
+    "workers": 4,
+    "components": 1,
+    "objective": "dice",
+    "recentre": true,
+    "fix": "",
+    "tune_scope": "nested",
+    "tune_n": 40,
+    "tune_pos_frac": 0.4,
+    "fast_grid": false,
+    "skip_test": true,
+    "ablate": 0,
+    "limit": 0,
+    "no_qa": true,
+    "save_overlays": false,
+    "selftest": false
+  },
+  "weights": {
+    "1634x1634": {
+      "final": {
+        "lam_sd": 2.0,
+        "lam_sc": 32.0,
+        "lam_ic": 1.0,
+        "lam_p": 2.0
+      },
+      "folds": {
+        "0": {
+          "lam_sd": 4.0,
+          "lam_sc": 32.0,
+          "lam_ic": 1.0,
+          "lam_p": 2.0
+        },
+        "1": {
+          "lam_sd": 8.0,
+          "lam_sc": 32.0,
+          "lam_ic": 1.0,
+          "lam_p": 1.0
+        },
+        "2": {
+          "lam_sd": 4.0,
+          "lam_sc": 32.0,
+          "lam_ic": 16.0,
+          "lam_p": 2.0
+        },
+        "3": {
+          "lam_sd": 4.0,
+          "lam_sc": 32.0,
+          "lam_ic": 1.0,
+          "lam_p": 2.0
+        },
+        "4": {
+          "lam_sd": 16.0,
+          "lam_sc": 32.0,
+          "lam_ic": 1.0,
+          "lam_p": 2.0
+        }
+      },
+      "tuning": {
+        "final": {
+          "disc_dice": 0.91643759414383,
+          "disc_range": [
+            0.9078224059500662,
+            0.91643759414383
+          ],
+          "cup_dice": 0.7892700377418091,
+          "cup_range": [
+            0.7452457766761983,
+            0.7892700377418091
+          ],
+          "vcdr_mae_bal": 0.07581103585227178,
+          "mae_range": [
+            0.07212745120306172,
+            0.09894993468462064
+          ]
+        }
+      }
+    },
+    "2124x2056": {
+      "final": {
+        "lam_sd": 2.0,
+        "lam_sc": 32.0,
+        "lam_ic": 0.25,
+        "lam_p": 2.0
+      },
+      "folds": {
+        "0": {
+          "lam_sd": 8.0,
+          "lam_sc": 32.0,
+          "lam_ic": 4.0,
+          "lam_p": 2.0
+        },
+        "1": {
+          "lam_sd": 4.0,
+          "lam_sc": 16.0,
+          "lam_ic": 1.0,
+          "lam_p": 2.0
+        },
+        "2": {
+          "lam_sd": 8.0,
+          "lam_sc": 32.0,
+          "lam_ic": 4.0,
+          "lam_p": 2.0
+        },
+        "3": {
+          "lam_sd": 16.0,
+          "lam_sc": 32.0,
+          "lam_ic": 1.0,
+          "lam_p": 2.0
+        },
+        "4": {
+          "lam_sd": 16.0,
+          "lam_sc": 32.0,
+          "lam_ic": 4.0,
+          "lam_p": 2.0
+        }
+      },
+      "tuning": {
+        "final": {
+          "disc_dice": 0.8857938008968986,
+          "disc_range": [
+            0.8779863407255359,
+            0.8857938008968986
+          ],
+          "cup_dice": 0.7574765149082922,
+          "cup_range": [
+            0.7178713993425797,
+            0.7574765149082922
+          ],
+          "vcdr_mae_bal": 0.08773237695726574,
+          "mae_range": [
+            0.0737037994723596,
+            0.11988389716607015
+          ]
+        }
+      }
+    }
+  },
+  "grid": {
+    "lam_sd": [
+      2.0,
+      4.0,
+      8.0,
+      16.0
+    ],
+    "lam_p": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "lam_sc": [
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0
+    ],
+    "lam_ic": [
+      0.25,
+      1.0,
+      4.0,
+      16.0
+    ]
+  },
+  "config": {
+    "size": 256,
+    "K": 72,
+    "step": 2.0,
+    "rmax_frac": 0.4375,
+    "sub": 3,
+    "clip": 8.0,
+    "fov_thr": 12,
+    "nd_min": 6,
+    "T": 4,
+    "iters": 60,
+    "damp": 0.5,
+    "tol": 0.001,
+    "pix": 400,
+    "pix_cap": 60000,
+    "components": 1,
+    "folds": 5,
+    "seed": 0
+  }
+}

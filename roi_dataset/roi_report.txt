@@ -1,0 +1,43 @@
+
+==============================================================================
+A. CALIBRATION FROM LABELLED IMAGES (train + val gts)
+==============================================================================
+Images read: 1200  (gts used for calibration / evaluation only)
+Camera 1634x1634: labelled n=400 | centre mean (x,y)=(0.255,0.479) sd=(0.050,0.023) | disc radius = 0.0720 x image width
+Camera 2124x2056: labelled n=400 | centre mean (x,y)=(0.161,0.460) sd=(0.048,0.032) | disc radius = 0.0716 x image width
+
+==============================================================================
+B. LOCALISATION (bright-blob response x spatial prior)
+==============================================================================
+Prior weight chosen on TRAIN only (success = error < 0.5 disc radii):
+   w=0.0   success 0.990  median error 0.163 radii
+   w=0.25  success 0.990  median error 0.166 radii
+   w=0.5   success 0.990  median error 0.174 radii
+   w=1.0   success 0.980  median error 0.212 radii
+   w=2.0   success 0.930  median error 0.262 radii
+   w=4.0   success 0.792  median error 0.334 radii
+Chosen prior weight: 0.0
+
+==============================================================================
+C. CROPPING FIXED-SIZE WINDOWS AND SAVING
+==============================================================================
+
+==============================================================================
+D. RESULTS
+==============================================================================
+Window side = 2.0 x median disc diameter of each camera, resized to 256x256. Window never depends on the image's own ground truth.
+                   n  success  within_1r  med_err  p90_err  disc_inside  min_margin  diam_frac  side_px
+split camera                                                                                           
+test  1634x1634  400    0.998      1.000    0.091    0.198        1.000       0.144       0.49    471.0
+train 2124x2056  400    0.990      0.998    0.163    0.289        0.998      -0.933       0.50    609.0
+val   1634x1634  400    1.000      1.000    0.094    0.218        1.000       0.019       0.50    471.0
+   success = error < 0.5 disc radii; within_1r = error < 1 radius; errors in disc radii.
+   disc_inside = share of images whose whole true disc lies inside the window.
+   Train (and val, for the 1634x1634 camera) are in-sample for the prior. Test is out-of-sample for the 1634x1634 camera; the 2124x2056 camera has no clean split.
+
+Images where the window misses part of the disc: 1 of 1200
+
+Saved crops and roi_meta.csv in roi_dataset/
+QA images: qa/samples_<split>.png (crops with disc=green, cup=yellow outlines), qa/worst_<split>.png (green = true centre, red = estimate).
+
+Done in 163s.

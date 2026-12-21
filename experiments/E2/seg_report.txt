@@ -1,0 +1,74 @@
+
+==============================================================================
+0. SETUP AND PROTOCOL
+==============================================================================
+ROI crops: 1200 images, 256x256; rings of 72 nodes, 57 radial labels of 2 px (0 .. 112 px)
+Colour model: 1 Gaussian component(s) per class, per camera; workers 4
+Cup-weight objective: dice   second pass about the disc centroid: True   fixed weights: none
+Tuning scope: nested; 40 images per round, glaucoma share 0.4; labelled images known: 800. Test images are skipped; they are never used to fit or choose anything.
+Labelled pool per camera: 1634x1634: 400 (val), 2124x2056: 400 (train)
+
+==============================================================================
+CAMERA 1634x1634
+==============================================================================
+Prepared 400 pool images
+Shape prior, crop-centre frame: disc radius 63.9 +- 10.1 px; cup/disc ratio 0.480 (sd 0.128)
+Shape prior, disc-centroid frame: disc radius 64.2 +- 7.9 px; cup/disc ratio 0.488 (sd 0.111)
+Weight selection (nested) took 4926 s
+   held-out fold 0: lam_sd=4, lam_p=2, lam_sc=32, lam_ic=1
+   held-out fold 1: lam_sd=8, lam_p=1, lam_sc=32, lam_ic=1
+   held-out fold 2: lam_sd=4, lam_p=2, lam_sc=32, lam_ic=16
+   held-out fold 3: lam_sd=4, lam_p=2, lam_sc=32, lam_ic=1
+   held-out fold 4: lam_sd=16, lam_p=2, lam_sc=32, lam_ic=1
+   final (whole pool, used for test): lam_sd=2, lam_p=2, lam_sc=32, lam_ic=1
+   final-round scores: disc Dice 0.916 (grid range 0.908 to 0.916); cup Dice 0.789 (range 0.745 to 0.789); balanced vCDR error 0.076 (range 0.072 to 0.099)
+   NOTE: lam_sd=2 at the grid edge; the optimum may lie beyond it.
+   NOTE: lam_p=2 at the grid edge; the optimum may lie beyond it.
+   NOTE: lam_sc=32 at the grid edge; the optimum may lie beyond it.
+Cross-fitted segmentation of 400 pool images in 231 s
+
+==============================================================================
+CAMERA 2124x2056
+==============================================================================
+Prepared 400 pool images (1 without a ground-truth disc are excluded from priors and tuning)
+Shape prior, crop-centre frame: disc radius 63.8 +- 11.4 px; cup/disc ratio 0.497 (sd 0.121)
+Shape prior, disc-centroid frame: disc radius 64.4 +- 6.6 px; cup/disc ratio 0.500 (sd 0.112)
+Weight selection (nested) took 4822 s
+   held-out fold 0: lam_sd=8, lam_p=2, lam_sc=32, lam_ic=4
+   held-out fold 1: lam_sd=4, lam_p=2, lam_sc=16, lam_ic=1
+   held-out fold 2: lam_sd=8, lam_p=2, lam_sc=32, lam_ic=4
+   held-out fold 3: lam_sd=16, lam_p=2, lam_sc=32, lam_ic=1
+   held-out fold 4: lam_sd=16, lam_p=2, lam_sc=32, lam_ic=4
+   final (whole pool, used for test): lam_sd=2, lam_p=2, lam_sc=32, lam_ic=0.25
+   final-round scores: disc Dice 0.886 (grid range 0.878 to 0.886); cup Dice 0.757 (range 0.718 to 0.757); balanced vCDR error 0.088 (range 0.074 to 0.120)
+   NOTE: lam_sd=2 at the grid edge; the optimum may lie beyond it.
+   NOTE: lam_p=2 at the grid edge; the optimum may lie beyond it.
+   NOTE: lam_sc=32 at the grid edge; the optimum may lie beyond it.
+   NOTE: lam_ic=0.25 at the grid edge; the optimum may lie beyond it.
+Cross-fitted segmentation of 400 pool images in 244 s
+
+==============================================================================
+1. SEGMENTATION RESULTS (ROI space, 256 px crops)
+==============================================================================
+source = crossfit: segmented by a model that never saw the image (train/val);
+          full: model fitted on the whole labelled pool of the camera (test).
+split    camera   n  disc_dice_med  disc_dice_p5  cup_dice_med  cup_dice_p5  disc_bd_px  cup_bd_px  vcdr_mae  vcdr_corr  disc_fail
+train 2124x2056 400          0.927         0.788         0.816        0.539       4.743      6.229     0.080      0.212      0.065
+  val 1634x1634 400          0.928         0.755         0.824        0.512       4.653      5.795     0.069      0.472      0.102
+   dice_med / p5 = median and 5th percentile; bd = median mean absolute radial boundary error (px);
+   vcdr_mae = mean absolute error of the vertical CDR; disc_fail = share with disc Dice < 0.8.
+
+==============================================================================
+2. WEIGHTS CHOSEN
+==============================================================================
+   1634x1634: final lam_sd=2, lam_sc=32, lam_ic=1, lam_p=2
+   2124x2056: final lam_sd=2, lam_sc=32, lam_ic=0.25, lam_p=2
+
+==============================================================================
+3. TIME
+==============================================================================
+   model fitting 15 s; weight selection 9749 s; segmentation of 800 images 475 s (593 ms per image, 4 worker(s)); total 10250 s
+
+Profiles for the classifier: experiments\E2\crf_profiles.csv (CRF) and experiments\E2\gt_roi_profiles.csv (ground truth)
+
+Done in 10250 s

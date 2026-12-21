@@ -1,0 +1,75 @@
+
+==============================================================================
+0. INPUTS
+==============================================================================
+Labels read from path/to/data\REFUGE.zip
+Labelled eyes: 800  glaucoma 80  normal 720
+   gt: dropped 1 eyes with an undefined profile
+   gt: 799 eyes, 80 glaucoma, cameras {'1634x1634': 400, '2124x2056': 399}
+   crf: 800 eyes, 80 glaucoma, cameras {'1634x1634': 400, '2124x2056': 400}
+
+==============================================================================
+1. REPEATED STRATIFIED CROSS-VALIDATION (out-of-fold posteriors)
+==============================================================================
+5 folds x 3 repeats; everything label-dependent is fitted inside the training folds.
+gt = ground-truth profiles (upper bound); crf = cross-fitted CRF profiles (end to end).
+input                                        model   AUC  AUC_lo  AUC_hi  Brier  logloss  sens_85  sens_95  sens_P90  spec_P90
+   gt                          constant prevalence 0.500     NaN     NaN  0.090    0.325      NaN      NaN       NaN       NaN
+   gt RS order 2, raw, shared covariance (primary) 0.915   0.878   0.951  0.044    0.179    0.812    0.700     0.412     1.000
+   gt             RS order 2, raw, partial pooling 0.907   0.869   0.945  0.046    0.176    0.788    0.675     0.450     0.996
+   gt                             vCDR only, Bayes 0.914   0.871   0.953  0.043    0.181    0.825    0.688     0.388     1.000
+   gt                         mean CDR only, Bayes 0.907   0.874   0.943  0.048    0.188    0.788    0.688     0.375     1.000
+   gt           paper CS model, per-class variance 0.781   0.714   0.848  0.176    0.815    0.612    0.462     0.538     0.896
+  crf                          constant prevalence 0.500     NaN     NaN  0.090    0.325      NaN      NaN       NaN       NaN
+  crf RS order 2, raw, shared covariance (primary) 0.822   0.764   0.876  0.067    0.245    0.700    0.450     0.050     1.000
+  crf             RS order 2, raw, partial pooling 0.835   0.784   0.884  0.068    0.254    0.712    0.425     0.125     0.999
+  crf                             vCDR only, Bayes 0.784   0.729   0.839  0.074    0.268    0.575    0.350     0.025     1.000
+  crf                         mean CDR only, Bayes 0.734   0.674   0.793  0.084    0.295    0.412    0.238     0.000     1.000
+  crf           paper CS model, per-class variance 0.766   0.708   0.822  0.170    0.662    0.575    0.350     0.400     0.925
+   sens_85 / sens_95 = sensitivity at 85% / 95% specificity; sens_P90 / spec_P90 = at posterior >= 0.90.
+   Intervals are 95% bootstrap over eyes; with few glaucoma eyes, differences under about 0.02 AUC are noise.
+
+==============================================================================
+1b. SENSITIVITY INTERVALS (primary model)
+==============================================================================
+   gt: sensitivity at 85% specificity 0.812 [0.725, 0.900]; at 95% specificity 0.700 [0.606, 0.800]
+   crf: sensitivity at 85% specificity 0.700 [0.562, 0.787]; at 95% specificity 0.450 [0.325, 0.588]
+
+==============================================================================
+1c. CALIBRATION (primary model, quintiles of predicted probability)
+==============================================================================
+input gt:
+  n  mean_predicted  observed_rate
+160           0.000          0.006
+160           0.001          0.006
+160           0.005          0.031
+160           0.022          0.056
+159           0.427          0.403
+input crf:
+  n  mean_predicted  observed_rate
+160           0.007          0.031
+160           0.022          0.038
+160           0.043          0.012
+160           0.085          0.081
+160           0.318          0.338
+
+==============================================================================
+2. CROSS-CAMERA HOLDOUT (fit on one camera, score the other)
+==============================================================================
+input    fit_on  score_on                                        model  n_test  positives   AUC  AUC_lo  AUC_hi  logloss
+   gt 1634x1634 2124x2056 RS order 2, raw, shared covariance (primary)     399         40 0.917   0.862   0.966    0.172
+   gt 1634x1634 2124x2056                             vCDR only, Bayes     399         40 0.937   0.891   0.974    0.149
+   gt 2124x2056 1634x1634 RS order 2, raw, shared covariance (primary)     400         40 0.899   0.841   0.948    0.219
+   gt 2124x2056 1634x1634                             vCDR only, Bayes     400         40 0.901   0.842   0.947    0.225
+  crf 1634x1634 2124x2056 RS order 2, raw, shared covariance (primary)     400         40 0.786   0.687   0.865    0.328
+  crf 1634x1634 2124x2056                             vCDR only, Bayes     400         40 0.753   0.668   0.844    0.314
+  crf 2124x2056 1634x1634 RS order 2, raw, shared covariance (primary)     400         40 0.838   0.740   0.910    0.266
+  crf 2124x2056 1634x1634                             vCDR only, Bayes     400         40 0.832   0.753   0.892    0.274
+
+==============================================================================
+3. FINAL MODEL AND TEST-SET SCORING
+==============================================================================
+Primary model fitted on all 800 labelled eyes (crf profiles); prior = prevalence 0.100
+No test profiles in this model folder (segmentation ran with --skip-test); test scoring skipped.
+
+Done in 11 s

@@ -1,0 +1,13 @@
+{
+  "fit_models_s": 14.775760412216187,
+  "weight_selection_s": 4461.925580501556,
+  "segmentation_s": 245.6041829586029,
+  "images_segmented": 800,
+  "ms_per_image": 307.00522869825363,
+  "total_s": 4732.309341669083,
+  "workers": 4,
+  "objective": "vcdr",
+  "recentre": false,
+  "tune_scope": "nested",
+  "tune_n": 40
+}
